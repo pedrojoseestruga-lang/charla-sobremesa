@@ -102,7 +102,7 @@ ol.rules .sub{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1
     <circle cx="136" cy="9" r="4.2" fill="#e0663a"/>
   </svg>
   <h1>Charla de <em>sobremesa<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 30 2, 55 11, 90 6 S 150 3, 198 7" fill="none" stroke="#e0663a" stroke-width="2.4" stroke-linecap="round"/></svg></em></h1>
-  <p class="lead">Preguntas para escucharse un rato, pensadas para cada edad y con humor para el grupo. Una por persona, al azar, y una charla que se arma sola.</p>
+  <p class="lead">Preguntas para escucharse un rato, para todas las edades. Ideales para una comida, para pasar un tiempo juntos.</p>
   <div style="height:22px"></div>
   <button class="mode" data-mode="fam" aria-pressed="false"><b>En familia</b></button>
   <button class="mode" data-mode="ami" aria-pressed="false"><b>Entre amigos</b></button>
@@ -676,14 +676,13 @@ function renderRules(){
   const fam=S.mode==='fam';
   const R=[
    ['Celulares guardados','Todos, menos este.','Pensá en lo que más disfrutás: meterte al mar, hacer deporte, pintar, escribir. En esos momentos el celu queda a un lado, en la funda o en la mochila. Te invito a hacer lo mismo antes de empezar.'],
-   ['En ronda y cómodos','Alrededor de una mesa o en el living, viéndose las caras.'],
-   ['Una voz a la vez','Quien tiene el celu lee la pregunta en voz alta y responde. Los demás escuchan.'+(fam?' A los chicos que no leen, un grande les lee.':'')],
-   ['Sin respuestas incorrectas','Nadie corrige ni se burla. Lo que se cuenta acá se queda acá.'],
-   ['Se vale repreguntar','Si algo te da curiosidad, preguntá.'],
-   ['Podés cambiar tu pregunta','Una vez por turno, sin dar explicaciones.']
+   ['En ronda y cómodos',''],
+   ['Una voz a la vez',''],
+   ['Sin respuestas incorrectas',''],
+   ['Podés cambiar tu pregunta','']
   ];
   const ol=$('rulesList');ol.innerHTML='';
-  R.forEach((r,i)=>{const li=document.createElement('li');const n=document.createElement('div');n.className='n';n.textContent=i+1;const d=document.createElement('div');const b=document.createElement('b');b.textContent=r[0];const s=document.createElement('span');s.textContent=r[1];d.append(b,s);if(r[2]){const sub=document.createElement('p');sub.className='sub';sub.textContent=r[2];d.appendChild(sub);}li.append(n,d);ol.appendChild(li);});
+  R.forEach((r,i)=>{const li=document.createElement('li');const n=document.createElement('div');n.className='n';n.textContent=i+1;const d=document.createElement('div');const b=document.createElement('b');b.textContent=r[0];d.append(b);if(r[1]){const s=document.createElement('span');s.textContent=r[1];d.append(s);}if(r[2]){const sub=document.createElement('p');sub.className='sub';sub.textContent=r[2];d.appendChild(sub);}li.append(n,d);ol.appendChild(li);});
 }
 $('rulesBack').onclick=()=>show('intro');
 $('toSetup').onclick=()=>{renderPeople();renderOpts();show('setup');};
